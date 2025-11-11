@@ -12,7 +12,7 @@ public class Main {
 
         espresso.get("/api/order/get",
                 ProcessBuilder
-                        .build((res, req) -> res)
+                        .of((res, req) -> res)
                         .andThen(service.getGetOrders()));
 
         espresso.listen();
@@ -24,7 +24,7 @@ public class Main {
 
 class ProcessBuilder {
 
-    public static org.espresso.framework.Process build(org.espresso.framework.Process process) {
+    public static org.espresso.framework.Process of(org.espresso.framework.Process process) {
         return process;
     }
 
